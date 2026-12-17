@@ -1,0 +1,74 @@
+[
+  {
+    "item_catalogo": "A Light in the Attic",
+    "precio_referencia_origen": 51.77,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Tipping the Velvet",
+    "precio_referencia_origen": 53.74,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Soumission",
+    "precio_referencia_origen": 50.1,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Sharp Objects",
+    "precio_referencia_origen": 47.82,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Sapiens: A Brief History of Humankind",
+    "precio_referencia_origen": 54.23,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "The Requiem Red",
+    "precio_referencia_origen": 22.65,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "The Dirty Little Secrets of Getting Your Dream Job",
+    "precio_referencia_origen": 33.34,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull",
+    "precio_referencia_origen": 17.93,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics",
+    "precio_referencia_origen": 22.6,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "The Black Maria",
+    "precio_referencia_origen": 52.15,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Starving Hearts (Triangular Trade Trilogy, #1)",
+    "precio_referencia_origen": 13.99,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  },
+  {
+    "item_catalogo": "Shakespeare's Sonnets",
+    "precio_referencia_origen": 20.66,
+    "disponibilidad": "In stock",
+    "fuente": "https://books.toscrape.com/"
+  }
+]
