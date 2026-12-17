@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroRuta Centro · Mapa de Clientes y Proveedores</title>
+  <!-- Leaflet CSS (OpenStreetMap gratuito, sin API Key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>AgroRuta Centro</h1>
+      <p>Distribución, abastecimiento y planificación comercial · Zona Centro de Chile</p>
+    </div>
+    <div class="badge-demo">Datos ficticios simulados · Prototipo MBA UTalca</div>
+  </header>
+
+  <main class="container">
+    <!-- Indicadores Económicos -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Indicadores Económicos en Línea (mindicador.cl)</h2>
+        <button id="btn-actualizar-api" class="btn-primary">Actualizar indicadores</button>
+      </div>
+      <div id="api-status" class="status-msg">Consultando API...</div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Dólar Observado</span>
+          <strong id="kpi-dolar" class="kpi-value">--</strong>
+          <small id="kpi-dolar-fecha">--</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">UF</span>
+          <strong id="kpi-uf" class="kpi-value">--</strong>
+          <small id="kpi-uf-fecha">--</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">IPC Mensual</span>
+          <strong id="kpi-ipc" class="kpi-value">--</strong>
+          <small id="kpi-ipc-fecha">--</small>
+        </div>
+        <div class="kpi-card kpi-clima">
+          <span class="kpi-label">Clima Planta (Talca/Molina)</span>
+          <strong id="kpi-clima" class="kpi-value">--</strong>
+          <small id="kpi-clima-detalle">Consultando Open-Meteo...</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa y Calculadora -->
+    <section class="grid-2">
+      <!-- Mapa -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Red Logística Interactiva</h2>
+          <div class="filters">
+            <label for="filtro-tipo">Filtrar:</label>
+            <select id="filtro-tipo">
+              <option value="Todos">Todos los nodos</option>
+              <option value="Planta">Planta base</option>
+              <option value="Proveedor">Proveedores</option>
+              <option value="Cliente">Clientes</option>
+            </select>
+          </div>
+        </div>
+        <div id="map"></div>
+        <div class="legend">
+          <span><i class="dot dot-planta"></i> Planta</span>
+          <span><i class="dot dot-proveedor"></i> Proveedor</span>
+          <span><i class="dot dot-cliente"></i> Cliente</span>
+        </div>
+      </div>
+
+      <!-- Calculadora de Flete y Sensibilidad -->
+      <div class="panel">
+        <h2>Estimador de Distancia y Flete</h2>
+        <form id="form-flete" class="form-grid">
+          <div>
+            <label for="origen">Punto de Origen</label>
+            <select id="origen"></select>
+          </div>
+          <div>
+            <label for="destino">Punto de Destino</label>
+            <select id="destino"></select>
+          </div>
+          <div>
+            <label for="costo-fijo">Cargo fijo del viaje (CLP)</label>
+            <input type="number" id="costo-fijo" value="45000" min="0" step="1000" />
+          </div>
+          <div>
+            <label for="tarifa-km">Tarifa por km (CLP/km)</label>
+            <input type="number" id="tarifa-km" value="1200" min="0" step="50" />
+          </div>
+          <div>
+            <label for="pct-usd">% costo indexado a Dólar</label>
+            <input type="number" id="pct-usd" value="30" min="0" max="100" step="5" />
+          </div>
+          <div class="form-action">
+            <button type="submit" class="btn-primary full">Calcular estimación</button>
+          </div>
+        </form>
+
+        <div id="error-flete" class="error-box hidden"></div>
+
+        <div id="resultado-flete" class="result-box hidden">
+          <div class="result-row">
+            <span>Distancia lineal referencial:</span>
+            <strong id="res-distancia">-- km</strong>
+          </div>
+          <div class="result-row">
+            <span>Flete estimado actual:</span>
+            <strong id="res-costo">--</strong>
+          </div>
+          <h3>Sensibilidad del Dólar (componente indexado)</h3>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>Dólar ref.</th>
+                <th>Costo estimado (CLP)</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-sensibilidad"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de Nodos -->
+    <section class="panel">
+      <h2>Directorio de Nodos (Datos Ficticios de Referencia)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Comuna</th>
+              <th>Rubro / Categoría</th>
+              <th>Moneda</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-nodos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>AgroRuta Centro</strong> · Prototipo académico MBA FEN Universidad de Talca ·
+      Fuentes en línea: <a href="https://mindicador.cl" target="_blank" rel="noopener">mindicador.cl</a> y
+      <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
+      Cartografía: OpenStreetMap / Leaflet. Los nombres, ubicaciones exactas y tarifas son ficticios y no representan información confidencial.
+    </p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
