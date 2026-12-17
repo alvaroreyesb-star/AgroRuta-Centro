@@ -191,6 +191,24 @@ document.getElementById("form-flete").addEventListener("submit", e => {
 
 document.getElementById("filtro-tipo").addEventListener("change", e => renderNodos(e.target.value));
 document.getElementById("btn-actualizar-api").addEventListener("click", cargarIndicadores);
+// Animación suave Scroll Reveal para cada sección
+function initScrollReveal() {
+  const secciones = document.querySelectorAll(".panel");
+  secciones.forEach(sec => sec.classList.add("reveal"));
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  secciones.forEach(sec => observer.observe(sec));
+}
+
+initScrollReveal();
 
 // Inicio
 initMapa();
